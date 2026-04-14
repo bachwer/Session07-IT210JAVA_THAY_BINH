@@ -1,0 +1,22 @@
+<h2>Danh sách món</h2>
+
+<a href="/dish/add">+ Thêm món</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Nhóm</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="d : ${dishes}">
+        <td th:text="${d.id}"></td>
+        <td th:text="${d.name}"></td>
+        <td th:text="${d.category}"></td>
+        <td>
+            <a th:href="@{'/dish/edit/' + ${d.id}}">Sửa</a>
+            <a th:href="@{'/dish/delete/' + ${d.id}}">Xóa</a>
+        </td>
+    </tr>
+</table>

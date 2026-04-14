@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurant Profile</title>
+</head>
+<body>
+
+<h2>Cập nhật thông tin nhà hàng</h2>
+
+<form th:action="@{/restaurant/update}"
+      th:object="${restaurantProfile}"
+      method="post">
+
+    <label>Tên cửa hàng:</label><br>
+    <input type="text" th:field="*{restaurantName}" /><br><br>
+
+    <label>Số điện thoại:</label><br>
+    <input type="text" th:field="*{phone}" />
+
+    <label>Đang mở cửa:</label><br>
+    <input type="checkbox" th:field="*{active}" /><br><br>
+
+    <button type="submit">Cập nhật</button>
+</form>
+
+</body>
+</html>

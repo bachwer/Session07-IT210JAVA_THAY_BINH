@@ -1,0 +1,17 @@
+<html>
+<body>
+<form th:action="@{/dish/add}" method="post" th:object="${dish}">
+    Tên: <input type="text" th:field="*{name}"><br>
+
+    Nhóm:
+    <select th:field="*{category}">
+        <option th:each="c : ${categories}"
+                th:value="${c}"
+                th:text="${c}">
+        </option>
+    </select>
+
+    <button type="submit">Thêm</button>
+</form>
+</body>
+</html>

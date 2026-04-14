@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết món ăn</title>
+</head>
+<body>
+
+<h2>Chi tiết món ăn</h2>
+
+<div class="container">
+
+    <div class="info">
+        <p><strong>Tên:</strong> <span th:text="${food.name}"></span></p>
+        <p><strong>Danh mục:</strong> <span th:text="${food.category}"></span></p>
+        <p><strong>Giá:</strong> <span th:text="${food.price}"></span></p>
+
+        <p><strong>Đường dẫn file:</strong></p>
+        <p th:text="${food.imagePath}"></p>
+    </div>
+
+    <div class="image">
+        <h3>Ảnh món ăn</h3>
+
+        <!-- Ảnh hiện tại -->
+        <img th:src="@{'/media/' + ${food.imagePath}}" alt="Ảnh món ăn">
+
+        <!-- Danh sách tất cả ảnh trong Media -->
+        <h3>Danh sách ảnh khác</h3>
+        <div class="gallery">
+            <div th:each="img : ${images}" class="item">
+                <img th:src="@{'/media/' + ${img}}" alt="Ảnh món ăn">
+                <p th:text="${img}"></p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<style>
+.container {
+    display: flex;
+    gap: 40px;
+}
+
+.info {
+    width: 40%;
+}
+
+.image {
+    width: 60%;
+}
+
+.image img {
+    width: 300px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.item img {
+    width: 200px;
+    border-radius: 8px;
+}
+</style>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+<form th:action="@{/dish/edit}" method="post" th:object="${dish}">
+    <input type="hidden" th:field="*{id}">
+
+    Tên: <input type="text" th:field="*{name}"><br>
+
+    Nhóm:
+    <select th:field="*{category}">
+        <option th:each="c : ${categories}"
+                th:value="${c}"
+                th:text="${c}">
+        </option>
+    </select>
+
+    <button type="submit">Cập nhật</button>
+</form>

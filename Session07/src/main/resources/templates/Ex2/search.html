@@ -1,0 +1,18 @@
+<form th:action="@{/dish/search}" method="get">
+    <select name="category">
+        <option value="">--Tất cả--</option>
+        <option th:each="c : ${categories}"
+                th:value="${c}"
+                th:text="${c}">
+        </option>
+    </select>
+
+    <button type="submit">Tìm</button>
+</form>
+
+<table border="1">
+    <tr th:each="d : ${dishes}">
+        <td th:text="${d.name}"></td>
+        <td th:text="${d.category}"></td>
+    </tr>
+</table>
